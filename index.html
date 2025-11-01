@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roro, My City of Stars 💖</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif;}
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: linear-gradient(to top, #2b1a4d, #0b0c2a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* City skyline */
+.city { position: absolute; bottom: 0; width: 100%; height: 200px; }
+.building { position: absolute; bottom: 0; background: #3a1f60; display:flex; flex-direction: column; justify-content:flex-start; align-items:center;}
+.window { width:5px; height:5px; margin:2px; background: yellow; opacity:0; border-radius:2px; animation: windowBlink 3s infinite; }
+@keyframes windowBlink {0%,100%{opacity:0;}50%{opacity:1;}}
+
+/* Stars */
+.star, .shooting-star, .name-star { position:absolute; border-radius:50%; opacity:0.8;}
+.star, .name-star { background:white; }
+.shooting-star { width:2px; height:80px; background:linear-gradient(45deg, white, transparent); transform:rotate(-45deg);}
+@keyframes twinkle {0%{opacity:0.2;}100%{opacity:1;}}
+@keyframes shoot {0%{transform:translate(-500px,-500px) rotate(-45deg);}100%{transform:translate(0,0) rotate(-45deg);}}
+
+/* Moon */
+.moon { position:absolute; top:50px; left:50px; width:80px; height:80px; background:#fff8c6; border-radius:50%; box-shadow:0 0 40px #fff8c6; animation: moonMove 20s infinite alternate ease-in-out;}
+@keyframes moonMove {0%{top:50px;}100%{top:100px;}}
+
+/* Container */
+.container { position:relative; z-index:10; text-align:center; max-width:650px; padding:30px; background:rgba(0,0,0,0.5); border-radius:25px; box-shadow:0 0 40px rgba(255,255,255,0.2);}
+h1 { font-size:2.2rem; margin-bottom:20px; color:#f7c9d9; text-shadow:0 0 10px #f7c9d9;}
+#message { font-size:1.3rem; min-height:200px; margin-bottom:20px; line-height:1.6; color:#fff; text-shadow:0 0 5px #f7c9d9;}
+
+/* Buttons */
+button { background:#f7c9d9; border:none; padding:12px 25px; border-radius:25px; cursor:pointer; font-size:1rem; color:#2a1a4d; transition:transform 0.2s; margin:10px;}
+button:hover{transform:scale(1.1);}
+
+/* Hearts */
+.heart { position:absolute; font-size:24px; animation: floatUp 2.5s ease-in forwards; text-shadow:0 0 10px;}
+@keyframes floatUp {0%{opacity:1; transform:translateY(0) scale(1);}100%{opacity:0; transform:translateY(-220px) scale(2);}}
+
+/* Sparkling letters */
+.sparkle { color:#f7c9d9; text-shadow:0 0 8px #fff; animation: sparkle 1s infinite alternate;}
+@keyframes sparkle {0%{text-shadow:0 0 2px #fff;}100%{text-shadow:0 0 12px #fff;}}
+</style>
+</head>
+<body>
+
+<div class="city" id="city"></div>
+<div class="moon"></div>
+<div id="stars"></div>
+
+<div class="container">
+  <h1>Roro, My City of Stars ✨</h1>
+  <div id="message"></div>
+  <button id="playMusic">🎵 Play Music</button>
+  <button id="yesBtn">💖 Yes</button>
+  <button id="noBtn">😢 No</button>
+  <audio id="music" src="mia & sebastian's theme (slowed  reverb) (piano Version).mp3"></audio>
+</div>
+
+<script>
+// Build city skyline
+const city=document.getElementById('city');
+for(let i=0;i<15;i++){
+  const building=document.createElement('div'); building.classList.add('building');
+  const width=Math.random()*50+30; const height=Math.random()*120+80;
+  building.style.width=width+'px'; building.style.height=height+'px'; building.style.left=i*50+'px';
+  for(let w=0; w<Math.floor(height/15); w++){ 
+    const windowDiv=document.createElement('div'); 
+    windowDiv.classList.add('window'); 
+    building.appendChild(windowDiv);
+  }
+  city.appendChild(building);
+}
+
+// Stars
+const starsContainer=document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const star=document.createElement('div'); star.classList.add('star');
+  const size=Math.random()*3+1; star.style.width=size+'px'; star.style.height=size+'px';
+  star.style.top=Math.random()*window.innerHeight+'px'; star.style.left=Math.random()*window.innerWidth+'px';
+  star.style.animation=`twinkle ${Math.random()*2+1}s infinite alternate`;
+  starsContainer.appendChild(star);
+}
+
+// Shooting stars
+setInterval(()=>{
+  const shoot=document.createElement('div'); shoot.classList.add('shooting-star');
+  shoot.style.top=Math.random()*200+'px'; shoot.style.left=Math.random()*window.innerWidth+'px';
+  shoot.style.animation=`shoot 1s linear forwards`; document.body.appendChild(shoot);
+  setTimeout(()=>shoot.remove(),1000);
+},4000);
+
+// Typing message (personal, special)
+const messageText="Hey Roro… I just want to tell you something special. 💖\n\nEver since I met you, every moment feels magical… like being in a city of stars. 🌟\n\nYou make me smile, laugh, and feel so happy… I can’t imagine my days without you.\n\nWould you make me the happiest person alive and be my girlfriend? 💕";
+const messageContainer=document.getElementById('message'); 
+let i=0;
+function typeMessage(){
+  if(i<messageText.length){
+    const span=document.createElement('span'); 
+    span.innerText=messageText.charAt(i);
+    if(Math.random()<0.2) span.classList.add('sparkle'); // occasional sparkles
+    messageContainer.appendChild(span); 
+    i++;
+    setTimeout(typeMessage,50);
+  }
+}
+typeMessage();
+
+// Music
+const music=document.getElementById('music'); 
+document.getElementById('playMusic').addEventListener('click', ()=> music.play());
+
+// Hearts floating on Yes
+function createHeart(){ 
+  const heart=document.createElement('div'); 
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*window.innerWidth+'px'; 
+  heart.style.fontSize=Math.random()*30+20+'px';
+  heart.style.color=`hsl(${Math.random()*360},100%,75%)`; 
+  heart.innerText='💖'; 
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),2500);
+}
+
+// Yes/No buttons
+document.getElementById('yesBtn').addEventListener('click', ()=>{
+  for(let j=0;j<50;j++){ setTimeout(createHeart,j*100); }
+  alert("Roro said YES! 💖🎉");
+});
+document.getElementById('noBtn').addEventListener('click', ()=>{
+  alert("It's okay, maybe next time 😢"); // no hearts
+});
+
+// Her name in stars
+const name = "Roro"; const startX = 150; const startY = 80; const spacing = 60;
+for(let n=0;n<name.length;n++){
+  const letter = name.charAt(n);
+  const x = startX + n*spacing; const y = startY;
+  for(let s=0;s<10;s++){
+    const star=document.createElement('div'); 
+    star.classList.add('name-star');
+    star.style.width='3px'; 
+    star.style.height='3px'; 
+    star.style.borderRadius='50%';
+    star.style.top=y + Math.random()*20 +'px'; 
+    star.style.left=x + Math.random()*20 +'px';
+    star.style.opacity=0.8; 
+    star.style.background='hsl(' + (Math.random()*360) + ',100%,85%)';
+    star.style.animation=`twinkle ${Math.random()*2+1}s infinite alternate`;
+    starsContainer.appendChild(star);
+  }
+}
+</script>
+
+</body>
+</html>
